@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx prettier --write \"src/**/*.{html,css,js}\" --no-error-on-unmatched-pattern --log-level warn",
+            "timeout": 60
+          },
+          {
+            "type": "agent",
+            "if": "Edit(src/**)",
+            "statusMessage": "Checking the landing page against GrabFlow rules...",
+            "timeout": 90,
+            "prompt": "You review the GrabFlow landing page (src/index.html, src/css/styles.css, src/js/main.js). A file was just changed. Hook input JSON: $ARGUMENTS\n\nRead the file named in tool_input.file_path, and src/index.html or src/css/styles.css when a rule needs them. Check ONLY these rules, and report a problem only if you actually see it in the files:\n1. Colours: the only colour literals allowed are #000000, #ff6700 and #ffffff (any case), and only inside the :root block of src/css/styles.css. Everywhere else colours must come from var(--...) or color-mix() of those variables. rgba(0, 0, 0, x) inside a box-shadow value is allowed. SVG files under src/assets may use those three colours directly.\n2. CSS transitions and @keyframes animate only transform and opacity (a visibility switch is allowed). Durations are 200ms-800ms, except slow decorative background loops.\n3. src/index.html has exactly one <h1>, every <section> has a heading, every <img> has an alt attribute, and icon-only buttons have an aria-label.\n4. src/index.html still contains the text 'Demo: downloading is not connected yet.' and a footer line saying GrabFlow is not affiliated with YouTube, Instagram or TikTok.\n5. No 'Lorem ipsum' text and no official YouTube, Instagram or TikTok logo image files.\n\nIf every rule passes, say it passes. If any rule fails, say it fails and list each problem with its file and line number."
+          },
+          {
+            "type": "agent",
+            "if": "Write(src/**)",
+            "statusMessage": "Checking the landing page against GrabFlow rules...",
+            "timeout": 90,
+            "prompt": "You review the GrabFlow landing page (src/index.html, src/css/styles.css, src/js/main.js). A file was just changed. Hook input JSON: $ARGUMENTS\n\nRead the file named in tool_input.file_path, and src/index.html or src/css/styles.css when a rule needs them. Check ONLY these rules, and report a problem only if you actually see it in the files:\n1. Colours: the only colour literals allowed are #000000, #ff6700 and #ffffff (any case), and only inside the :root block of src/css/styles.css. Everywhere else colours must come from var(--...) or color-mix() of those variables. rgba(0, 0, 0, x) inside a box-shadow value is allowed. SVG files under src/assets may use those three colours directly.\n2. CSS transitions and @keyframes animate only transform and opacity (a visibility switch is allowed). Durations are 200ms-800ms, except slow decorative background loops.\n3. src/index.html has exactly one <h1>, every <section> has a heading, every <img> has an alt attribute, and icon-only buttons have an aria-label.\n4. src/index.html still contains the text 'Demo: downloading is not connected yet.' and a footer line saying GrabFlow is not affiliated with YouTube, Instagram or TikTok.\n5. No 'Lorem ipsum' text and no official YouTube, Instagram or TikTok logo image files.\n\nIf every rule passes, say it passes. If any rule fails, say it fails and list each problem with its file and line number."
+          }
+        ]
+      }
+    ]
+  }
+}
