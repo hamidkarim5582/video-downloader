@@ -1208,67 +1208,193 @@ input {
   }
 }
 
-/* ---------- Kinetic ribbons ---------- */
-.ribbons {
+/* ---------- 3D video reel wall ----------
+   Two rows of video cards on a tilted plane, drifting in opposite
+   directions like a film strip. JS sets --reel (0 to 1) from scroll,
+   so the plane flattens toward the viewer as it comes into view. */
+.reel {
   position: relative;
-  height: 200px;
-  margin: var(--space-8) 0;
+  padding: var(--space-16) 0 var(--space-24);
   overflow: hidden;
+  perspective: 1400px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--black) 12%,
+    var(--black) 88%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, var(--black) 12%, var(--black) 88%, transparent);
 }
 
-.ribbon {
-  position: absolute;
-  left: -5%;
-  right: -5%;
-  top: 50%;
-  padding: 18px 0;
-  margin-top: -32px;
-  overflow: hidden;
-}
-
-.ribbon-a {
+.reel-caption {
+  position: relative;
   z-index: 2;
-  background: var(--primary);
-  color: var(--on-primary);
-  transform: rotate(-3deg);
-  box-shadow: var(--shadow-md);
-}
-
-.ribbon-b {
-  background: var(--ink);
-  color: var(--text-on-dark);
-  transform: rotate(3deg);
-}
-
-.ribbon-track {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  width: max-content;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  margin-bottom: var(--space-8);
+  padding-inline: var(--gutter);
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  animation: marquee 36s linear infinite;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  text-align: center;
 }
 
-.ribbon-b .ribbon-track {
+.reel-caption-accent {
+  color: var(--primary-strong);
+}
+
+.reel-plane {
+  display: grid;
+  gap: var(--space-4);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(22deg - var(--reel, 0) * 14deg)) rotateZ(-4deg)
+    scale(calc(0.92 + var(--reel, 0) * 0.08));
+  transform-origin: 50% 40%;
+}
+
+.reel-track {
+  display: flex;
+  gap: var(--space-4);
+  width: max-content;
+  padding-inline: var(--space-2);
+  animation: reel-drift 48s linear infinite;
+}
+
+.row-b .reel-track {
   animation-direction: reverse;
-  animation-duration: 44s;
+  animation-duration: 56s;
 }
 
-.ribbon-track i {
-  font-style: normal;
-  opacity: 0.6;
-}
-
-@keyframes marquee {
+@keyframes reel-drift {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(-50%);
   }
+}
+
+/* Each card is a little video thumbnail */
+.vc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(200px, 22vw, 280px);
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 var(--highlight),
+    var(--shadow-md);
+}
+
+.vc-src {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--glass);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.vc-play {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.vc-play::after {
+  content: "";
+  margin-left: 3px;
+  border-left: 13px solid var(--primary);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+
+.vc-meta {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vc-meta b {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.vc-meta span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--black) 55%, transparent);
+  color: var(--white);
+}
+
+/* Thumbnail looks, all from the three brand colours */
+.t1 {
+  background:
+    radial-gradient(circle at 25% 20%, var(--highlight), transparent 45%),
+    linear-gradient(135deg, var(--primary-light), var(--primary) 55%, var(--primary-deep));
+}
+
+.t2 {
+  background:
+    radial-gradient(
+      circle at 75% 80%,
+      color-mix(in srgb, var(--primary) 55%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(160deg, var(--ink-2), var(--ink));
+}
+
+.t2 .vc-src {
+  background: color-mix(in srgb, var(--white) 16%, transparent);
+  color: var(--white);
+}
+
+.t3 {
+  background: repeating-radial-gradient(
+    circle at 70% 30%,
+    var(--peach-2) 0 10px,
+    var(--paper) 10px 22px
+  );
+}
+
+.t4 {
+  background:
+    repeating-linear-gradient(-45deg, var(--primary-soft) 0 14px, transparent 14px 28px),
+    linear-gradient(180deg, var(--peach), var(--peach-2));
+}
+
+.t5 {
+  background:
+    linear-gradient(180deg, transparent 68%, var(--ink) 68%),
+    radial-gradient(circle at 50% 70%, var(--primary) 0 24%, var(--primary-light) 25% 32%, transparent 33%),
+    linear-gradient(180deg, var(--peach), var(--peach-2));
+}
+
+.t6 {
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(135deg, var(--white), var(--peach));
 }
 
 /* ---------- Sections ---------- */

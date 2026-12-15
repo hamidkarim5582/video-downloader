@@ -230,6 +230,34 @@
     reveals.forEach((el) => observer.observe(el));
   }
 
+  /* Reel wall: the tilted plane flattens toward the viewer as it scrolls into view */
+  const reel = document.getElementById("reel");
+  if (reel) {
+    if (reduceMotion) {
+      reel.style.setProperty("--reel", "1");
+    } else {
+      let reelTicking = false;
+      const updateReel = () => {
+        reelTicking = false;
+        const rect = reel.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = (vh - rect.top) / (vh * 0.8);
+        reel.style.setProperty("--reel", Math.min(Math.max(p, 0), 1).toFixed(3));
+      };
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!reelTicking) {
+            reelTicking = true;
+            requestAnimationFrame(updateReel);
+          }
+        },
+        { passive: true }
+      );
+      updateReel();
+    }
+  }
+
   /* Timeline under the steps fills as the section scrolls through the viewport */
   const stepsWrap = document.getElementById("steps");
   if (stepsWrap) {
