@@ -44,6 +44,49 @@
   const splits = document.querySelectorAll(".split");
   if (!reduceMotion) splits.forEach(splitWords);
 
+  /* Hero: rotating word in the headline (video → Reel → Short → TikTok) */
+  const rotator = document.querySelector(".word-rotator");
+  if (rotator && !reduceMotion) {
+    const words = [...rotator.querySelectorAll(".wr-word")];
+    let current = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const leaving = words[current];
+      current = (current + 1) % words.length;
+      leaving.classList.remove("is-active");
+      leaving.classList.add("is-leaving");
+      words[current].classList.remove("is-leaving");
+      words[current].classList.add("is-active");
+      setTimeout(() => leaving.classList.remove("is-leaving"), 700);
+    }, 2400);
+  }
+
+  /* Hero: floating stickers drift with the cursor, each at its own depth */
+  const floaters = [...document.querySelectorAll(".floater")];
+  if (floaters.length && canHover && !reduceMotion) {
+    let raf = 0;
+    let mx = 0;
+    let my = 0;
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        mx = e.clientX / window.innerWidth - 0.5;
+        my = e.clientY / window.innerHeight - 0.5;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (window.scrollY > window.innerHeight) return;
+          floaters.forEach((el) => {
+            const d = Number(el.dataset.depth) || 0.5;
+            el.style.setProperty("--px", `${(mx * d * -40).toFixed(1)}px`);
+            el.style.setProperty("--py", `${(my * d * -40).toFixed(1)}px`);
+          });
+        });
+      },
+      { passive: true }
+    );
+  }
+
   /* Mobile menu */
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");
@@ -171,6 +214,56 @@
       result.focus({ preventScroll: true });
       result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     });
+  }
+
+  /* Typewriter placeholder: example links type themselves in while the box is empty.
+     It stops when the box has focus or a value, and is off for reduced motion. */
+  if (input && !reduceMotion) {
+    const basePlaceholder = input.getAttribute("placeholder");
+    const examples = [
+      "https://youtu.be/your-video",
+      "https://www.instagram.com/reel/…",
+      "https://www.tiktok.com/@creator/video/…",
+    ];
+    let ex = 0;
+    let pos = 0;
+    let deleting = false;
+    let timer = 0;
+
+    const idle = () => document.activeElement !== input && !input.value;
+
+    const tick = () => {
+      if (!idle()) {
+        input.setAttribute("placeholder", basePlaceholder);
+        timer = 0;
+        return;
+      }
+      const text = examples[ex];
+      pos += deleting ? -1 : 1;
+      input.setAttribute("placeholder", `${text.slice(0, pos)}|`);
+      let delay = deleting ? 22 : 48;
+      if (!deleting && pos >= text.length) {
+        deleting = true;
+        delay = 1600;
+      } else if (deleting && pos <= 0) {
+        deleting = false;
+        ex = (ex + 1) % examples.length;
+        delay = 400;
+      }
+      timer = setTimeout(tick, delay);
+    };
+
+    const startTyping = () => {
+      if (!timer && idle()) timer = setTimeout(tick, 900);
+    };
+
+    input.addEventListener("focus", () => {
+      clearTimeout(timer);
+      timer = 0;
+      input.setAttribute("placeholder", basePlaceholder);
+    });
+    input.addEventListener("blur", startTyping);
+    startTyping();
   }
 
   if (pasteBtn && input) {

@@ -66,32 +66,100 @@
     <main id="main">
       <!-- Hero -->
       <section class="hero" id="top" aria-labelledby="hero-title">
+        <!-- Motion graphics layer: aurora light + floating stickers (decorative) -->
+        <div class="hero-aurora" aria-hidden="true">
+          <span class="blob blob-a"></span>
+          <span class="blob blob-b"></span>
+          <span class="blob blob-c"></span>
+        </div>
+
         <div class="container hero-top">
-          <div class="hero-head">
-            <p class="badge reveal">
-              <span class="badge-dot" aria-hidden="true"></span>
-              Free &middot; No sign-up &middot; No watermark added
-            </p>
-            <h1 class="hero-title split" id="hero-title">
-              Save any video.
-              <span class="accent">In one paste.</span>
-            </h1>
+          <div class="hero-floaters" aria-hidden="true">
+            <span class="floater fl-play" data-depth="0.7"
+              ><span class="fl-bob"
+                ><span class="fl-pop tile tile-orange"
+                  ><svg viewBox="0 0 24 24">
+                    <path class="solid" d="M8 5v14l11-7z" /></svg></span></span
+            ></span>
+            <span class="floater fl-note" data-depth="1"
+              ><span class="fl-bob"
+                ><span class="fl-pop tile tile-dark"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M9 18V6l10-2v12" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="16" cy="16" r="3" /></svg></span></span
+            ></span>
+            <span class="floater fl-dl" data-depth="0.45"
+              ><span class="fl-bob"
+                ><span class="fl-pop tile tile-light"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg></span></span
+            ></span>
+            <span class="floater fl-4k" data-depth="0.85"
+              ><span class="fl-bob"><span class="fl-pop sticker">4K</span></span></span
+            >
+            <span class="floater fl-badge" data-depth="0.35"
+              ><span class="fl-bob"
+                ><span class="fl-pop spin-badge">
+                  <svg class="spin-text" viewBox="0 0 120 120">
+                    <defs>
+                      <path
+                        id="badge-circle"
+                        d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"
+                      />
+                    </defs>
+                    <text>
+                      <textPath href="#badge-circle" textLength="286">
+                        FREE &#8226; NO SIGN-UP &#8226; NO WATERMARK &#8226;
+                      </textPath>
+                    </text>
+                  </svg>
+                  <span class="spin-core"
+                    ><svg viewBox="0 0 24 24">
+                      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" /></svg
+                  ></span> </span></span
+            ></span>
+            <span class="floater fl-link" data-depth="0.6"
+              ><span class="fl-bob"
+                ><span class="fl-pop link-pill"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"
+                    /></svg
+                  >youtu.be/&hellip;</span
+                ></span
+              ></span
+            >
           </div>
-          <div class="hero-aside">
-            <p class="hero-sub reveal">
-              Copy a link from YouTube, Instagram or TikTok, drop it in below and pick the quality.
-              No apps, no accounts, no clutter.
-            </p>
-            <ul class="platform-chips reveal" aria-label="Supported platforms">
-              <li class="chip">
-                <span class="chip-icon chip-yt" aria-hidden="true"></span>YouTube
-              </li>
-              <li class="chip">
-                <span class="chip-icon chip-ig" aria-hidden="true"></span>Instagram
-              </li>
-              <li class="chip"><span class="chip-icon chip-tt" aria-hidden="true"></span>TikTok</li>
-            </ul>
-          </div>
+
+          <p class="badge reveal">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Free &middot; No sign-up &middot; No watermark added
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="sr-only">Save any video in one paste.</span>
+            <span class="hero-title-visual" aria-hidden="true">
+              <span class="ht-line ht-line-1"
+                >Save any
+                <span class="word-rotator"
+                  ><span class="wr-word is-active">video</span><span class="wr-word">Reel</span
+                  ><span class="wr-word">Short</span><span class="wr-word">TikTok</span></span
+                ></span
+              >
+              <span class="ht-line ht-line-2">in one paste.</span>
+            </span>
+          </h1>
+          <p class="hero-sub reveal">
+            Copy a link from YouTube, Instagram or TikTok, drop it in below and pick the quality. No
+            apps, no accounts, no clutter.
+          </p>
+          <ul class="platform-chips reveal" aria-label="Supported platforms">
+            <li class="chip"><span class="chip-icon chip-yt" aria-hidden="true"></span>YouTube</li>
+            <li class="chip">
+              <span class="chip-icon chip-ig" aria-hidden="true"></span>Instagram
+            </li>
+            <li class="chip"><span class="chip-icon chip-tt" aria-hidden="true"></span>TikTok</li>
+          </ul>
         </div>
 
         <div class="container">
